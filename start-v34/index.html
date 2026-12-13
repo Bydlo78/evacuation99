@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+	<title>ЭВАКУАЦИЯ-99</title>
+	<link rel="preload" href="index.js" as="script">
+	<link rel="preload" href="index.wasm" as="fetch" type="application/wasm" crossorigin>
+	<link rel="preload" href="index.pck" as="fetch" crossorigin>
+	<style>
+		html, body {
+			width: 100%;
+			height: 100%;
+			margin: 0;
+			overflow: hidden;
+			background: #0a141f;
+		}
+		#canvas {
+			display: block;
+			width: 100vw;
+			height: 100vh;
+			touch-action: none;
+			outline: none;
+		}
+		#status {
+			position: fixed;
+			inset: 0;
+			display: grid;
+			place-content: center;
+			padding: 1rem;
+			text-align: center;
+			font: 16px system-ui, sans-serif;
+			color: #e9edf1;
+			background: #0a141f;
+		}
+		#status[hidden] { display: none; }
+	</style>
+	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+	<script defer src="https://telegram.org/js/telegram-web-app.js"></script>
+	<script defer src="index.js"></script>
+</head>
+<body>
+	<canvas id="canvas"></canvas>
+	<noscript>Для запуска игры включите JavaScript.</noscript>
+	<div id="status" role="status" hidden></div>
+	<script>
+		const loadingStatus = document.getElementById('status');
+		const loadingNotice = setTimeout(() => {
+			loadingStatus.textContent = 'Загрузка игры…';
+			loadingStatus.hidden = false;
+		}, 1200);
+
+		document.addEventListener('DOMContentLoaded', async () => {
+			try {
+				const missing = Engine.getMissingFeatures({ threads: false });
+				if (missing.length) {
+					throw new Error(missing.join(', '));
+				}
+				const engine = new Engine({"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":384420,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4});
+				await engine.startGame();
+				clearTimeout(loadingNotice);
+				loadingStatus.remove();
+			} catch (error) {
+				clearTimeout(loadingNotice);
+				console.error(error);
+				loadingStatus.textContent = 'Не удалось запустить игру. Закройте окно игры и откройте его снова.';
+				loadingStatus.hidden = false;
+			}
+		}, { once: true });
+	</script>
+</body>
+</html>
